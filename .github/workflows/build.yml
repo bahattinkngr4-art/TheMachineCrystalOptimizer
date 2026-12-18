@@ -25,11 +25,16 @@ jobs:
         with:
           gradle-version: '8.8'
 
-      - name: Klasörü Bul ve Build Çalıştır
+      - name: ZIP Dosyasını Aç ve Build Çalıştır
         run: |
+          ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            echo "ZIP dosyası bulundu, açılıyor: $ZIP_FILE"
+            unzip -o "$ZIP_FILE" -d extracted_project
+          fi
           GRADLE_FILE=$(find . -name "build.gradle" -o -name "build.gradle.kts" | head -n 1)
           if [ -z "$GRADLE_FILE" ]; then
-            echo "HATA: Depoda build.gradle dosyası bulunamadı! Proje dosyalarını GitHub'a yüklediğinden emin ol."
+            echo "HATA: build.gradle dosyası bulunamadı!"
             exit 1
           fi
           PROJECT_DIR=$(dirname "$GRADLE_FILE")
